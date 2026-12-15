@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCDSL Compiler Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <p class="banner">
+      Live compiler playground. Compile and Run execute the Python backend; signal lamps and wait events are software
+      simulation only and do not control physical traffic hardware.
+    </p>
+
+    <header class="top">
+      <div class="brand">
+        <div class="brand-signal" aria-hidden="true">
+          <span class="bulb red on"></span>
+          <span class="bulb yellow"></span>
+          <span class="bulb green"></span>
+        </div>
+        <div>
+          <h1>TCDSL Compiler Dashboard</h1>
+          <p class="subtitle">Traffic Control Domain-Specific Language · lexical analysis through stack VM</p>
+          <p class="course">Compiler Design · 23CS5PECPD · B.M.S. College of Engineering</p>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="badge">.tcl source</span>
+        <span class="badge">Stack VM</span>
+        <span class="badge">Live backend</span>
+        <span id="statusBadge" class="badge">Ready</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="editorTitle">
+        <div class="row">
+          <h2 id="editorTitle" class="card-title">TCDSL source</h2>
+        </div>
+
+        <div class="row">
+          <label class="field grow">
+            <span>Sample program</span>
+            <select id="sampleSelect" aria-label="Sample TCDSL programs"></select>
+          </label>
+          <button class="primary" id="compileBtn" type="button">Compile</button>
+          <button class="run" id="runBtn" type="button">Run</button>
+          <button class="secondary" id="clearBtn" type="button">Clear</button>
+          <button class="secondary" id="downloadBtn" type="button">Download .tcl</button>
+        </div>
+
+        <div class="editor-shell">
+          <pre id="lineNumbers" aria-hidden="true">1</pre>
+          <textarea id="sourceEditor" spellcheck="false" aria-label="TCDSL source editor"></textarea>
+        </div>
+
+        <label class="field">
+          <span>Input values for read(), separated by spaces. Used when the compiler backend is connected.</span>
+          <input id="inputValues" type="text" placeholder="Example: 12" />
+        </label>
+
+        <div>
+          <h3 class="card-title">Signal simulator</h3>
+          <p class="hint">Four approaches start at RED. Lamps change only for sample light events after Run. Wait events are displayed and do not pause the page.</p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="intersection" role="img" aria-label="Simulated four-way intersection. This does not control a physical traffic signal.">
+            <div class="road-v"></div>
+            <div class="road-h"></div>
+            <div class="crossing">JCT-01</div>
+
+            <div class="signal sig-n">
+              <div class="housing" data-direction="NORTH">
+                <span class="bulb red on" data-colour="RED"></span>
+                <span class="bulb yellow" data-colour="YELLOW"></span>
+                <span class="bulb green" data-colour="GREEN"></span>
+              </div>
+              <span class="sig-label">N</span>
+            </div>
+            <div class="signal sig-e">
+              <span class="sig-label">E</span>
+              <div class="housing" data-direction="EAST">
+                <span class="bulb red on" data-colour="RED"></span>
+                <span class="bulb yellow" data-colour="YELLOW"></span>
+                <span class="bulb green" data-colour="GREEN"></span>
+              </div>
+            </div>
+            <div class="signal sig-s">
+              <span class="sig-label">S</span>
+              <div class="housing" data-direction="SOUTH">
+                <span class="bulb red on" data-colour="RED"></span>
+                <span class="bulb yellow" data-colour="YELLOW"></span>
+                <span class="bulb green" data-colour="GREEN"></span>
+              </div>
+            </div>
+            <div class="signal sig-w">
+              <div class="housing" data-direction="WEST">
+                <span class="bulb red on" data-colour="RED"></span>
+                <span class="bulb yellow" data-colour="YELLOW"></span>
+                <span class="bulb green" data-colour="GREEN"></span>
+              </div>
+              <span class="sig-label">W</span>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div id="simStatus" class="sim-status">Idle</div>
+            <div class="row">
+              <button class="secondary" id="prevBtn" type="button">Prev</button>
+              <button class="secondary" id="nextBtn" type="button">Next</button>
+              <button class="secondary" id="playBtn" type="button">Auto Play</button>
+              <button class="secondary" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="pipelineTitle">
+        <div class="row">
+          <h2 id="pipelineTitle" class="card-title">Compiler phases</h2>
+          <span id="parityLabel" class="hint">Parity: —</span>
+        </div>
+        <div id="phaseRail" class="phase-rail" aria-label="Phase status"></div>
+        <div id="phaseTabs" class="tabs" role="tablist" aria-label="Compiler phase output"></div>
+        <p id="staleNote" class="stale-note" hidden>The editor changed after the last compilation. Compile again.</p>
+        <pre id="phaseOutput" tabindex="0"></pre>
+      </section>
+    </main>
+
+    <section class="card console-card" aria-labelledby="consoleTitle">
+      <h2 id="consoleTitle" class="card-title">Output console</h2>
+      <div id="consoleLog" role="log" aria-live="polite"></div>
+    </section>
+
+    <p class="footnote">
+      Educational software simulator for the TCDSL mini project. light() and wait() are shown as events only.
+      This page does not connect to traffic lights, sensors, or a real-time controller.
+    </p>
+  </div>
+
+  <script src="js/samples.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
